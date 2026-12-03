@@ -201,13 +201,18 @@ export async function translateText(
   if (!text.trim()) return text;
   if (source && source === target) return text;
 
+  const brandToken = 'ZXSAKSHIZX';
+  const targetBrand =
+    target === 'te' ? 'సాక్షి' : target === 'hi' ? 'साक्षी' : 'Sakshi';
+
   const protectedText = text
     .replace(/\{name\}/gi, 'ZXNAMEZX')
     .replace(/\{location\}/gi, 'ZXLOCZX')
     .replace(/\{village\}/gi, 'ZXVILZX')
     .replace(/\{mandal\}/gi, 'ZXMANZX')
     .replace(/\{district\}/gi, 'ZXDISZX')
-    .replace(/\{state\}/gi, 'ZXSTAZX');
+    .replace(/\{state\}/gi, 'ZXSTAZX')
+    .replace(/సాక్షి|साक्षी|ساکشی|\bsakshi\b/gi, brandToken);
 
   try {
     const token = await getAccessToken();
@@ -241,7 +246,8 @@ export async function translateText(
       .replace(/ZXVILZX/gi, '{village}')
       .replace(/ZXMANZX/gi, '{mandal}')
       .replace(/ZXDISZX/gi, '{district}')
-      .replace(/ZXSTAZX/gi, '{state}');
+      .replace(/ZXSTAZX/gi, '{state}')
+      .replace(/ZXSAKSHIZX/gi, targetBrand);
   } catch {
     return text;
   }
